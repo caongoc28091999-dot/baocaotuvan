@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo kết quả tư vấn</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+        :root {
+            --bg-1: #fff7ed;
+            --bg-2: #fff3f6;
+            --card: rgba(255, 255, 255, 0.96);
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #fed7d7;
+            --primary: #c2410c;
+            --primary-2: #be123c;
+            --primary-3: #7c2d12;
+            --good: #15803d;
+            --warn: #b45309;
+            --bad: #b91c1c;
+            --shadow: 0 20px 45px rgba(190, 24, 93, 0.12);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(249, 115, 22, 0.22), transparent 36%),
+                radial-gradient(circle at 88% 16%, rgba(244, 63, 94, 0.18), transparent 38%),
+                linear-gradient(145deg, var(--bg-1), var(--bg-2));
+        }
+
+        .page {
+            width: 100%;
+            padding: 1.1rem 1.15rem 2rem;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            padding: 1.3rem 1.45rem;
+            color: #fff;
+            background: linear-gradient(130deg, #7c2d12, #c2410c 45%, #be123c);
+            box-shadow: 0 20px 55px rgba(124, 45, 18, 0.22);
+            margin-bottom: 1rem;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            transform: translateX(-110%);
+            animation: shine 4.2s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-110%); }
+            55% { transform: translateX(110%); }
+            100% { transform: translateX(110%); }
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+            letter-spacing: 0.01em;
+        }
+
+        .hero p {
+            margin: 0.45rem 0 0;
+            max-width: 980px;
+            font-weight: 500;
+            opacity: 0.96;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab-button {
+            border: 1px solid #fb7185;
+            border-radius: 999px;
+            background: #fff;
+            color: #9f1239;
+            font: inherit;
+            font-weight: 700;
+            padding: 0.62rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button.active,
+        .tab-button:hover {
+            color: #fff;
+            border-color: transparent;
+            background: linear-gradient(135deg, #be123c, #ea580c);
+            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .panel {
+            border: 1px solid #ffe4e6;
+            border-radius: var(--radius-lg);
+            background: var(--card);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .section-toolbar,
+        .employee-toolbar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.34rem;
+        }
+
+        .field label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #9f1239;
+            font-weight: 800;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .input,
+        .select,
+        .button {
+            width: 100%;
+            border: 1px solid #fda4af;
+            border-radius: 11px;
+            padding: 0.58rem 0.68rem;
+            font: inherit;
+            font-weight: 600;
+            color: var(--ink);
+            background: #fff;
+            outline: none;
+        }
+
+        .input:focus,
+        .select:focus {
+            border-color: #e11d48;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+        }
+
+        .button {
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .button-primary {
+            color: #fff;
+            border-color: transparent;
+            background: linear-gradient(135deg, #be123c, #ea580c);
+        }
+
+        .button-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(190, 24, 93, 0.24);
+        }
+
+        .button-soft {
+            background: #fff7f8;
+            color: #9f1239;
+        }
+
+        .employee-manager {
+            border: 1px dashed #fda4af;
+            border-radius: var(--radius-md);
+            background: linear-gradient(180deg, #fff8fb, #fffdf9);
+            padding: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .employee-manager h2 {
+            margin: 0 0 0.7rem;
+            font-size: 0.95rem;
+            color: #9f1239;
+        }
+
+        .pill-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            min-height: 36px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid #fecdd3;
+            border-radius: 999px;
+            padding: 0.34rem 0.5rem;
+            background: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #7c2d12;
+        }
+
+        .pill button {
+            border: none;
+            border-radius: 999px;
+            padding: 0.2rem 0.42rem;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: #e11d48;
+        }
+
+        .pill.restore button {
+            background: #15803d;
+        }
+
+        .empty-note {
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .employee-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .employee-card {
+            border: 1px solid #ffe4e6;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #fff, #fffafb);
+            padding: 0.95rem;
+            box-shadow: 0 12px 30px rgba(148, 31, 68, 0.1);
+        }
+
+        .employee-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .employee-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        .employee-subtitle {
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.65rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .summary-card {
+            border: 1px solid #ffe4e6;
+            border-radius: 14px;
+            padding: 0.7rem 0.8rem;
+            background: linear-gradient(180deg, #fffdfc, #fff7f3);
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 0.18rem;
+            font-size: 1rem;
+            color: #9a3412;
+        }
+
+        .summary-card span {
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-shell {
+            overflow: auto;
+            max-height: calc(100vh - 250px);
+            border: 1px solid #ffe4e6;
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1900px;
+            border-collapse: collapse;
+        }
+
+        table.resizable {
+            table-layout: fixed;
+        }
+
+        th,
+        td {
+            border: 1px solid #ffe4e6;
+            padding: 0.42rem;
+            vertical-align: middle;
+            font-size: 0.82rem;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            text-align: center;
+            color: #881337;
+            background: linear-gradient(180deg, #ffe55c, #ffd700);
+            font-weight: 800;
+            white-space: nowrap;
+            position: sticky;
+        }
+
+        th.daily-col-portrait {
+            min-width: 520px;
+        }
+
+        td.daily-portrait-cell input {
+            min-height: 44px;
+        }
+
+        .th-orange {
+            background: linear-gradient(180deg, #ffb703, #fb8500);
+            color: #4a1700;
+        }
+
+        .th-pink {
+            background: linear-gradient(180deg, #ffd6df, #ffc2d1);
+            color: #6b1032;
+        }
+
+        .th-gray {
+            background: linear-gradient(180deg, #bdbdbd, #8e8e8e);
+            color: #fff;
+        }
+
+        .th-yellow {
+            background: linear-gradient(180deg, #fff275, #ffd60a);
+            color: #574400;
+        }
+
+        .th-green {
+            background: linear-gradient(180deg, #70e000, #38b000);
+            color: #123b00;
+        }
+
+        .th-lime {
+            background: linear-gradient(180deg, #e9ff70, #d9ed92);
+            color: #405300;
+        }
+
+        .th-ratio {
+            background: linear-gradient(180deg, #f7f7f7, #ffffff);
+            color: #a31621;
+        }
+
+        .resize-handle {
+            position: absolute;
+            top: 0;
+            right: -4px;
+            width: 10px;
+            height: 100%;
+            cursor: col-resize;
+            z-index: 4;
+        }
+
+        .resize-handle::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            bottom: 20%;
+            left: 4px;
+            width: 2px;
+            background: rgba(136, 19, 55, 0.28);
+            border-radius: 999px;
+        }
+
+        body.is-resizing {
+            user-select: none;
+            cursor: col-resize;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fffaf8;
+        }
+
+        tbody tr:hover {
+            background: #fff1f2;
+        }
+
+        td input,
+        td select,
+        td textarea {
+            width: 100%;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 0.36rem;
+            font: inherit;
+            font-size: 0.8rem;
+            background: #fffdf9;
+        }
+
+        td input:focus,
+        td select:focus,
+        td textarea:focus {
+            outline: none;
+            border-color: #fb7185;
+            box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
+            background: #fff;
+        }
+
+        td textarea {
+            resize: vertical;
+            min-height: 48px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .status-done {
+            color: var(--good);
+            font-weight: 800;
+        }
+
+        .status-fail {
+            color: var(--bad);
+            font-weight: 800;
+        }
+
+        .status-coc {
+            color: var(--warn);
+            font-weight: 800;
+        }
+
+        .ratio-bad {
+            color: var(--bad);
+            font-weight: 800;
+        }
+
+        .total-row td {
+            background: #fff7ed;
+            color: #9a3412;
+            font-weight: 800;
+        }
+
+        .ratio-good {
+            color: var(--good);
+            font-weight: 800;
+        }
+
+        .ratio-warn {
+            color: var(--warn);
+            font-weight: 800;
+        }
+
+        .note {
+            margin-top: 0.65rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .page {
+                padding: 0.75rem 0.5rem 1.2rem;
+            }
+
+            .hero,
+            .panel,
+            .employee-card {
+                border-radius: 16px;
+            }
+
+            .employee-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>Báo cáo kết quả tư vấn</h1>
+            <p>Báo cáo ngày và báo cáo tháng tách theo từng nhân viên, sinh đủ ngày theo tháng đã chọn, lọc đúng ngày bằng danh sách chọn và đồng bộ doanh thu, thực thu từ bảng ngày sang bảng tháng.</p>
+        </section>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="daily">Báo cáo tư vấn hằng ngày</button>
+            <button class="tab-button" data-tab="monthly">Báo cáo tư vấn tháng</button>
+        </div>
+
+        <section id="dailyPanel" class="panel">
+            <div class="section-toolbar">
+                <div class="field">
+                    <label>Tháng báo cáo ngày</label>
+                    <input id="dailyMonthInput" class="input" type="month" value="2026-04">
+                </div>
+                <div class="field">
+                    <label>Lọc đúng ngày</label>
+                    <select id="dailyDateFilter" class="select"></select>
+                </div>
+                <div class="field">
+                    <label>Từ ngày</label>
+                    <input id="dailyFromDate" class="input" type="date">
+                </div>
+                <div class="field">
+                    <label>Đến ngày</label>
+                    <input id="dailyToDate" class="input" type="date">
+                </div>
+                <div class="field">
+                    <label>Lọc kết quả</label>
+                    <select id="dailyResultFilter" class="select">
+                        <option value="">Tất cả kết quả</option>
+                        <option value="Done">Done</option>
+                        <option value="Fail">Fail</option>
+                        <option value="Cọc">Cọc</option>
+                        <option value="Đang chăm sóc">Đang chăm sóc</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Lọc tên nhân viên</label>
+                    <input id="dailyEmployeeFilter" class="input" type="text" list="employeeSuggestions" placeholder="Nhập tên nhân viên để lọc">
+                </div>
+            </div>
+
+            <div class="employee-manager">
+                <h2>Quản lý nhân viên báo cáo ngày</h2>
+                <div class="section-toolbar">
+                    <div class="field">
+                        <label>Thêm nhân viên</label>
+                        <input id="dailyEmployeeInput" class="input" type="text" placeholder="Nhập tên nhân viên mới">
+                    </div>
+                    <div class="field">
+                        <label>Thao tác</label>
+                        <button id="dailyEmployeeAddButton" class="button button-primary" type="button">Tạo bảng cho nhân viên</button>
+                    </div>
+                </div>
+                <div class="field-row" style="margin-bottom:0.75rem;">
+                    <div class="field">
+                        <label>Chọn nhân viên cần sửa tên</label>
+                        <input id="employeeRenameCurrent" class="input" type="text" list="employeeSuggestions" placeholder="Tên nhân viên hiện tại">
+                    </div>
+                    <div class="field">
+                        <label>Tên nhân viên mới</label>
+                        <input id="employeeRenameNew" class="input" type="text" placeholder="Nhập tên mới">
+                    </div>
+                    <div class="field">
+                        <label>Thao tác</label>
+                        <button id="employeeRenameButton" class="button button-soft" type="button">Đổi tên nhân viên</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Nhân viên đang hoạt động</label>
+                    <div id="dailyEmployeeActive" class="pill-area"></div>
+                </div>
+                <div class="field" style="margin-top:0.55rem;">
+                    <label>Nhân viên đã xóa</label>
+                    <div id="dailyEmployeeDeleted" class="pill-area"></div>
+                </div>
+            </div>
+
+            <div id="dailyEmployeeTables" class="employee-list"></div>
+            <div class="note">Mỗi nhân viên có một bảng riêng với đầy đủ số ngày trong tháng. Khi sửa Doanh thu hoặc Thực thu ở bảng ngày, bảng tháng của chính nhân viên đó sẽ cập nhật ngay.</div>
+        </section>
+
+        <section id="monthlyPanel" class="panel hidden">
+            <div class="section-toolbar">
+                <div class="field">
+                    <label>Tháng báo cáo tháng</label>
+                    <input id="monthlyMonthInput" class="input" type="month" value="2026-04">
+                </div>
+                <div class="field">
+                    <label>Lọc đúng ngày</label>
+                    <select id="monthlyDateFilter" class="select"></select>
+                </div>
+                <div class="field">
+                    <label>Từ ngày</label>
+                    <input id="monthlyFromDate" class="input" type="date">
+                </div>
+                <div class="field">
+                    <label>Đến ngày</label>
+                    <input id="monthlyToDate" class="input" type="date">
+                </div>
+                <div class="field">
+                    <label>Lọc trạng thái dữ liệu</label>
+                    <select id="monthlyActivityFilter" class="select">
+                        <option value="">Tất cả các ngày</option>
+                        <option value="active">Chỉ ngày có doanh thu hoặc thực thu</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Lọc tên nhân viên</label>
+                    <input id="monthlyEmployeeFilter" class="input" type="text" list="employeeSuggestions" placeholder="Nhập tên nhân viên để lọc">
+                </div>
+            </div>
+
+            <div id="monthlyEmployeeTables" class="employee-list"></div>
+            <div class="note">Bảng tháng cũng sinh đủ ngày của tháng đó. Cột Doanh thu và Thực thu được lấy tự động từ bảng báo cáo ngày của từng nhân viên.</div>
+        </section>
+        <datalist id="employeeSuggestions"></datalist>
+    </div>
+
+    <script>
+        const MONTHLY_EDITABLE_FIELDS = ['slNhanKhach', 'fail', 'coc', 'done'];
+        const RESULT_OPTIONS = ['Done', 'Fail', 'Cọc', 'Đang chăm sóc'];
+
+        const state = {
+            dailyMonth: '2026-04',
+            monthlyMonth: '2026-04',
+            dailyDateFilter: '',
+            dailyFromDate: '',
+            dailyToDate: '',
+            dailyResultFilter: '',
+            dailyEmployeeFilter: '',
+            monthlyDateFilter: '',
+            monthlyFromDate: '',
+            monthlyToDate: '',
+            monthlyActivityFilter: '',
+            monthlyEmployeeFilter: '',
+            employees: {
+                active: ['Thiên Trang 31T', 'Khánh Nguyệt 35T', 'Minh Anh 29T'],
+                deleted: []
+            },
+            dailyData: {},
+            monthlyMeta: {},
+            columnWidths: {}
+        };
+
+        const sampleDailyByEmployee = {
+            'Thiên Trang 31T': {
+                '2026-04-01': { thongTinKhachHang: 'Thiên Trang 31T', diaChi: 'M32 Ngõ Thì Nhậm - HĐ', soDienThoai: '356331604', goiDichVu: 'Tắm bé', dichVuDangKy: 'CS bé 20 ngày', doanhThu: 3500000, thucThu: 3500000, congNo: 0, ketQua: 'Done', chanDungKhachHang: 'Khá hài lòng, đồng ý tiếp tục theo lịch.' },
+                '2026-04-02': { thongTinKhachHang: 'Thành Nguyệt 35T', diaChi: 'Vinhomes Long Biên', soDienThoai: '98345123', goiDichVu: 'Mẹ bầu', dichVuDangKy: 'CS người thường mổ', doanhThu: 8500000, thucThu: 8500000, congNo: 0, ketQua: 'Done', chanDungKhachHang: 'Khách hợp liệu trình, phản hồi tốt.' },
+                '2026-04-03': { thongTinKhachHang: 'Hà 30-33T', diaChi: '118B C4 Iris Garden', soDienThoai: '378658887', goiDichVu: 'Mẹ bầu', dichVuDangKy: 'Mẹ bầu 34W', doanhThu: 0, thucThu: 0, congNo: 0, ketQua: 'Fail', chanDungKhachHang: 'Khách lăn tăn ngân sách, chưa chốt.' }
+            },
+            'Khánh Nguyệt 35T': {
+                '2026-04-01': { thongTinKhachHang: 'Nguyễn Phương 35T', diaChi: 'An Khánh', soDienThoai: '918333826', goiDichVu: 'Mẹ bầu', dichVuDangKy: 'Mẹ sau sinh 4đ', doanhThu: 4000000, thucThu: 4000000, congNo: 0, ketQua: 'Done', chanDungKhachHang: 'Ưa tư vấn nhanh, chốt tốt nếu có cam kết.' },
+                '2026-04-04': { thongTinKhachHang: 'Bùi Phương 71T', diaChi: '44 Phùng Hưng - HK', soDienThoai: '947123990', goiDichVu: 'Mẹ bầu', dichVuDangKy: 'Người thường', doanhThu: 7500000, thucThu: 4000000, congNo: 3500000, ketQua: 'Cọc', chanDungKhachHang: 'Quan tâm lịch dùng thử và chính sách đổi buổi.' }
+            },
+            'Minh Anh 29T': {
+                '2026-04-05': { thongTinKhachHang: 'Trà My 26T', diaChi: 'Cổ Nhuế', soDienThoai: '918888555', goiDichVu: 'Sau sinh', dichVuDangKy: 'Mẹ bé sau sinh', doanhThu: 14500000, thucThu: 14500000, congNo: 0, ketQua: 'Done', chanDungKhachHang: 'Hài lòng cao, sẵn sàng giới thiệu thêm khách.' },
+                '2026-04-09': { thongTinKhachHang: 'Phạm My Lan 26T', diaChi: 'Ngõ 259 phố vọng', soDienThoai: '963333333', goiDichVu: 'Mẹ bầu', dichVuDangKy: 'CS mẹ bầu 26T', doanhThu: 0, thucThu: 0, congNo: 0, ketQua: 'Fail', chanDungKhachHang: 'Khách muốn trì hoãn, cần chăm sóc lại.' }
+            }
+        };
+
+        const sampleMonthlyMetaByEmployee = {
+            'Thiên Trang 31T': {
+                '2026-04-01': { slNhanKhach: 2, fail: 0, coc: 0, done: 1, dhd: 1 },
+                '2026-04-02': { slNhanKhach: 3, fail: 0, coc: 0, done: 1, dhd: 1 },
+                '2026-04-03': { slNhanKhach: 1, fail: 1, coc: 0, done: 0, dhd: 0 }
+            },
+            'Khánh Nguyệt 35T': {
+                '2026-04-01': { slNhanKhach: 2, fail: 0, coc: 0, done: 1, dhd: 1 },
+                '2026-04-04': { slNhanKhach: 2, fail: 0, coc: 1, done: 0, dhd: 0 }
+            },
+            'Minh Anh 29T': {
+                '2026-04-05': { slNhanKhach: 4, fail: 0, coc: 0, done: 1, dhd: 1 },
+                '2026-04-09': { slNhanKhach: 2, fail: 1, coc: 0, done: 0, dhd: 0 }
+            }
+        };
+
+        function monthValueToYearMonth(monthValue) {
+            const [year, month] = String(monthValue).split('-').map(Number);
+            return { year, month };
+        }
+
+        function getDaysInMonth(monthValue) {
+            const { year, month } = monthValueToYearMonth(monthValue);
+            const totalDays = new Date(year, month, 0).getDate();
+            const days = [];
+            for (let day = 1; day <= totalDays; day++) {
+                const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const display = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
+                days.push({ iso, display });
+            }
+            return days;
+        }
+
+        function createEmptyDailyRow(displayDate) {
+            return {
+                ngay: displayDate,
+                thongTinKhachHang: '',
+                diaChi: '',
+                soDienThoai: '',
+                goiDichVu: '',
+                dichVuDangKy: '',
+                doanhThu: 0,
+                thucThu: 0,
+                congNo: 0,
+                ketQua: '',
+                chanDungKhachHang: ''
+            };
+        }
+
+        function createEmptyMonthlyMeta() {
+            return {
+                slNhanKhach: 0,
+                fail: 0,
+                coc: 0,
+                done: 0
+            };
+        }
+
+        function ensureEmployeeStore(employeeName) {
+            if (!state.dailyData[employeeName]) {
+                state.dailyData[employeeName] = {};
+            }
+            if (!state.monthlyMeta[employeeName]) {
+                state.monthlyMeta[employeeName] = {};
+            }
+        }
+
+        function ensureMonthDataForEmployee(employeeName, monthValue) {
+            ensureEmployeeStore(employeeName);
+            getDaysInMonth(monthValue).forEach((day) => {
+                if (!state.dailyData[employeeName][day.iso]) {
+                    const seed = sampleDailyByEmployee[employeeName] && sampleDailyByEmployee[employeeName][day.iso];
+                    const row = createEmptyDailyRow(day.display);
+                    if (seed) {
+                        Object.assign(row, seed);
+                        row.ngay = day.display;
+                    }
+                    state.dailyData[employeeName][day.iso] = row;
+                }
+
+                if (!state.monthlyMeta[employeeName][day.iso]) {
+                    const seedMeta = sampleMonthlyMetaByEmployee[employeeName] && sampleMonthlyMetaByEmployee[employeeName][day.iso];
+                    state.monthlyMeta[employeeName][day.iso] = Object.assign(createEmptyMonthlyMeta(), seedMeta || {});
+                }
+            });
+        }
+
+        function syncAllMonthData() {
+            state.employees.active.forEach((employee) => {
+                ensureMonthDataForEmployee(employee, state.dailyMonth);
+                ensureMonthDataForEmployee(employee, state.monthlyMonth);
+            });
+        }
+
+        function fillDateFilter(selectId, monthValue, currentValue, labelAll) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '';
+
+            const allOption = document.createElement('option');
+            allOption.value = '';
+            allOption.textContent = labelAll;
+            select.appendChild(allOption);
+
+            getDaysInMonth(monthValue).forEach((day) => {
+                const option = document.createElement('option');
+                option.value = day.iso;
+                option.textContent = day.display;
+                select.appendChild(option);
+            });
+
+            select.value = currentValue;
+            if (select.value !== currentValue) {
+                select.value = '';
+            }
+        }
+
+        function applyMonthBoundsToDateInput(inputId, monthValue, currentValue) {
+            const input = document.getElementById(inputId);
+            const days = getDaysInMonth(monthValue);
+            const minDate = days[0].iso;
+            const maxDate = days[days.length - 1].iso;
+            input.min = minDate;
+            input.max = maxDate;
+            input.value = currentValue || '';
+            if (input.value && (input.value < minDate || input.value > maxDate)) {
+                input.value = '';
+            }
+        }
+
+        function isWithinRange(isoDate, fromDate, toDate) {
+            if (fromDate && isoDate < fromDate) {
+                return false;
+            }
+            if (toDate && isoDate > toDate) {
+                return false;
+            }
+            return true;
+        }
+
+        function getAutoMonthlyMetricsFromDailyRow(dailyRow) {
+            const hasActivity = Boolean(
+                normalizeText(dailyRow.thongTinKhachHang) ||
+                normalizeText(dailyRow.diaChi) ||
+                normalizeText(dailyRow.soDienThoai) ||
+                normalizeText(dailyRow.goiDichVu) ||
+                normalizeText(dailyRow.dichVuDangKy) ||
+                toNumber(dailyRow.doanhThu) > 0 ||
+                toNumber(dailyRow.thucThu) > 0 ||
+                toNumber(dailyRow.congNo) > 0 ||
+                normalizeText(dailyRow.ketQua) ||
+                normalizeText(dailyRow.chanDungKhachHang)
+            );
+
+            return {
+                slNhanKhach: hasActivity ? 1 : 0,
+                fail: dailyRow.ketQua === 'Fail' ? 1 : 0,
+                coc: dailyRow.ketQua === 'Cọc' ? 1 : 0,
+                done: dailyRow.ketQua === 'Done' ? 1 : 0
+            };
+        }
+
+        function renderEmployeeSuggestions() {
+            const datalist = document.getElementById('employeeSuggestions');
+            datalist.innerHTML = '';
+            state.employees.active.forEach((employee) => {
+                const option = document.createElement('option');
+                option.value = employee;
+                datalist.appendChild(option);
+            });
+        }
+
+        function createPill(name, buttonText, buttonClass, onClick) {
+            const pill = document.createElement('div');
+            pill.className = buttonClass ? `pill ${buttonClass}` : 'pill';
+            const text = document.createElement('span');
+            text.textContent = name;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = buttonText;
+            button.addEventListener('click', onClick);
+            pill.appendChild(text);
+            pill.appendChild(button);
+            return pill;
+        }
+
+        function renderEmployeeManager() {
+            const activeEl = document.getElementById('dailyEmployeeActive');
+            const deletedEl = document.getElementById('dailyEmployeeDeleted');
+            activeEl.innerHTML = '';
+            deletedEl.innerHTML = '';
+
+            if (!state.employees.active.length) {
+                activeEl.innerHTML = '<span class="empty-note">Chưa có nhân viên hoạt động.</span>';
+            } else {
+                state.employees.active.forEach((employee) => {
+                    activeEl.appendChild(createPill(employee, 'Xóa', '', () => removeEmployee(employee)));
+                });
+            }
+
+            if (!state.employees.deleted.length) {
+                deletedEl.innerHTML = '<span class="empty-note">Không có nhân viên nào bị xóa.</span>';
+            } else {
+                state.employees.deleted.forEach((employee) => {
+                    deletedEl.appendChild(createPill(employee, 'Khôi phục', 'restore', () => restoreEmployee(employee)));
+                });
+            }
+        }
+
+        function addEmployee() {
+            const input = document.getElementById('dailyEmployeeInput');
+            const employee = input.value.trim();
+            if (!employee) {
+                return;
+            }
+            if (state.employees.active.includes(employee)) {
+                input.value = '';
+                return;
+            }
+
+            const deletedIndex = state.employees.deleted.indexOf(employee);
+            if (deletedIndex >= 0) {
+                state.employees.deleted.splice(deletedIndex, 1);
+            }
+
+            state.employees.active.push(employee);
+            ensureMonthDataForEmployee(employee, state.dailyMonth);
+            ensureMonthDataForEmployee(employee, state.monthlyMonth);
+            input.value = '';
+            renderAll();
+        }
+
+        function renameEmployee() {
+            const currentInput = document.getElementById('employeeRenameCurrent');
+            const nextInput = document.getElementById('employeeRenameNew');
+            const currentName = currentInput.value.trim();
+            const newName = nextInput.value.trim();
+
+            if (!currentName || !newName || currentName === newName) {
+                return;
+            }
+            if (!state.employees.active.includes(currentName) || state.employees.active.includes(newName)) {
+                return;
+            }
+
+            state.employees.active = state.employees.active.map((employee) => employee === currentName ? newName : employee);
+
+            if (state.dailyData[currentName]) {
+                state.dailyData[newName] = state.dailyData[currentName];
+                delete state.dailyData[currentName];
+            }
+            if (state.monthlyMeta[currentName]) {
+                state.monthlyMeta[newName] = state.monthlyMeta[currentName];
+                delete state.monthlyMeta[currentName];
+            }
+            if (sampleDailyByEmployee[currentName] && !sampleDailyByEmployee[newName]) {
+                sampleDailyByEmployee[newName] = sampleDailyByEmployee[currentName];
+            }
+            if (sampleMonthlyMetaByEmployee[currentName] && !sampleMonthlyMetaByEmployee[newName]) {
+                sampleMonthlyMetaByEmployee[newName] = sampleMonthlyMetaByEmployee[currentName];
+            }
+
+            currentInput.value = '';
+            nextInput.value = '';
+            renderAll();
+        }
+
+        function removeEmployee(employee) {
+            const index = state.employees.active.indexOf(employee);
+            if (index < 0) {
+                return;
+            }
+            state.employees.active.splice(index, 1);
+            if (!state.employees.deleted.includes(employee)) {
+                state.employees.deleted.push(employee);
+            }
+            renderAll();
+        }
+
+        function restoreEmployee(employee) {
+            const index = state.employees.deleted.indexOf(employee);
+            if (index < 0) {
+                return;
+            }
+            state.employees.deleted.splice(index, 1);
+            if (!state.employees.active.includes(employee)) {
+                state.employees.active.push(employee);
+            }
+            ensureMonthDataForEmployee(employee, state.dailyMonth);
+            ensureMonthDataForEmployee(employee, state.monthlyMonth);
+            renderAll();
+        }
+
+        function toNumber(value) {
+            return Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0;
+        }
+
+        function formatMoney(value) {
+            return Number(value || 0).toLocaleString('vi-VN');
+        }
+
+        function normalizeText(value) {
+            return String(value || '').trim().toLowerCase();
+        }
+
+        function buildSummaryStrip(summaryItems) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'summary-strip';
+            summaryItems.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'summary-card';
+                const label = document.createElement('span');
+                label.textContent = item.label;
+                const value = document.createElement('strong');
+                value.textContent = item.value;
+                card.appendChild(label);
+                card.appendChild(value);
+                wrapper.appendChild(card);
+            });
+            return wrapper;
+        }
+
+        function createInput(value, onInput, type) {
+            const input = document.createElement('input');
+            input.type = type || 'text';
+            input.value = value;
+            input.addEventListener('input', onInput);
+            return input;
+        }
+
+        function createCurrencyInput(value, onValueChange) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.inputMode = 'numeric';
+            input.value = formatMoney(value);
+            input.addEventListener('input', (event) => {
+                const numericValue = toNumber(event.target.value);
+                event.target.value = numericValue ? formatMoney(numericValue) : '';
+                onValueChange(numericValue);
+            });
+            input.addEventListener('focus', (event) => {
+                const numericValue = toNumber(event.target.value);
+                event.target.value = numericValue ? String(numericValue) : '';
+            });
+            input.addEventListener('blur', (event) => {
+                const numericValue = toNumber(event.target.value);
+                event.target.value = numericValue ? formatMoney(numericValue) : '';
+            });
+            return input;
+        }
+
+        function createTextarea(value, onInput) {
+            const textarea = document.createElement('textarea');
+            textarea.value = value;
+            textarea.rows = 2;
+            textarea.addEventListener('input', onInput);
+            return textarea;
+        }
+
+        function createResultSelect(value, onChange) {
+            const select = document.createElement('select');
+            const blank = document.createElement('option');
+            blank.value = '';
+            blank.textContent = '';
+            select.appendChild(blank);
+            RESULT_OPTIONS.forEach((item) => {
+                const option = document.createElement('option');
+                option.value = item;
+                option.textContent = item;
+                select.appendChild(option);
+            });
+            select.value = value || '';
+            select.addEventListener('change', onChange);
+            return select;
+        }
+
+        function getStatusClass(value) {
+            if (value === 'Done') return 'status-done';
+            if (value === 'Fail') return 'status-fail';
+            if (value === 'Cọc') return 'status-coc';
+            return '';
+        }
+
+        function getRateClass(rate) {
+            if (rate >= 60) return 'ratio-good';
+            if (rate >= 35) return 'ratio-warn';
+            return 'ratio-bad';
+        }
+
+        function makeResizableTable(tableId) {
+            const table = document.getElementById(tableId);
+            if (!table || table.dataset.resizableBound === '1') {
+                return;
+            }
+
+            table.dataset.resizableBound = '1';
+            const headers = Array.from(table.querySelectorAll('thead th'));
+            const columns = Array.from(table.querySelectorAll('colgroup col'));
+
+            headers.forEach((header, index) => {
+                if (index === headers.length - 1) {
+                    return;
+                }
+
+                const handle = document.createElement('span');
+                handle.className = 'resize-handle';
+                header.appendChild(handle);
+
+                handle.addEventListener('mousedown', (event) => {
+                    event.preventDefault();
+                    const startX = event.clientX;
+                    const startWidth = header.offsetWidth;
+                    document.body.classList.add('is-resizing');
+
+                    const onMove = (moveEvent) => {
+                        const width = Math.max(80, startWidth + (moveEvent.clientX - startX));
+                        header.style.width = width + 'px';
+                        header.style.minWidth = width + 'px';
+                        if (columns[index]) {
+                            columns[index].style.width = width + 'px';
+                        }
+                    };
+
+                    const onUp = () => {
+                        document.body.classList.remove('is-resizing');
+                        document.removeEventListener('mousemove', onMove);
+                        document.removeEventListener('mouseup', onUp);
+                    };
+
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onUp);
+                });
+            });
+        }
+
+        function renderDailyTables() {
+            const container = document.getElementById('dailyEmployeeTables');
+            container.innerHTML = '';
+
+            const employeeFilter = normalizeText(state.dailyEmployeeFilter);
+
+            state.employees.active.forEach((employee) => {
+                if (employeeFilter && !normalizeText(employee).includes(employeeFilter)) {
+                    return;
+                }
+
+                ensureMonthDataForEmployee(employee, state.dailyMonth);
+                const days = getDaysInMonth(state.dailyMonth);
+                const rows = days
+                    .map((day) => ({ iso: day.iso, row: state.dailyData[employee][day.iso] }))
+                    .filter((item) =>
+                        (!state.dailyDateFilter || item.iso === state.dailyDateFilter) &&
+                        (!state.dailyResultFilter || item.row.ketQua === state.dailyResultFilter) &&
+                        isWithinRange(item.iso, state.dailyFromDate, state.dailyToDate)
+                    );
+
+                const totalRevenue = rows.reduce((sum, item) => sum + toNumber(item.row.doanhThu), 0);
+                const totalCollected = rows.reduce((sum, item) => sum + toNumber(item.row.thucThu), 0);
+                const totalDebt = rows.reduce((sum, item) => sum + toNumber(item.row.congNo), 0);
+
+                const card = document.createElement('article');
+                card.className = 'employee-card';
+
+                const header = document.createElement('div');
+                header.className = 'employee-header';
+                header.innerHTML = `<div><h3 class="employee-title">${employee}</h3><div class="employee-subtitle">Báo cáo tư vấn hằng ngày của nhân viên</div></div><div class="employee-subtitle">Tháng ${state.dailyMonth}</div>`;
+                card.appendChild(header);
+
+                card.appendChild(buildSummaryStrip([
+                    { label: 'Doanh thu tháng', value: formatMoney(totalRevenue) },
+                    { label: 'Thực thu tháng', value: formatMoney(totalCollected) },
+                    { label: 'Công nợ tháng', value: formatMoney(totalDebt) }
+                ]));
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'table-shell';
+
+                const table = document.createElement('table');
+                const tableId = `daily-table-${employee.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+                table.id = tableId;
+                table.className = 'resizable';
+                table.innerHTML = `
+                    <colgroup>
+                        <col style="width:100px;">
+                        <col style="width:180px;">
+                        <col style="width:170px;">
+                        <col style="width:110px;">
+                        <col style="width:125px;">
+                        <col style="width:150px;">
+                        <col style="width:110px;">
+                        <col style="width:110px;">
+                        <col style="width:110px;">
+                        <col style="width:115px;">
+                        <col style="width:520px;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th class="center">Ngày</th>
+                            <th>Thông tin khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số ĐT</th>
+                            <th>Gói dịch vụ</th>
+                            <th>Dịch vụ đăng ký</th>
+                            <th class="center">Doanh thu</th>
+                            <th class="center">Thực thu</th>
+                            <th class="center">Công nợ</th>
+                            <th class="center">Kết quả</th>
+                            <th class="daily-col-portrait">Chân dung khách hàng</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+
+                const tbody = table.querySelector('tbody');
+                rows.forEach((item) => {
+                    const row = item.row;
+                    const tr = document.createElement('tr');
+
+                    const dateTd = document.createElement('td');
+                    dateTd.className = 'center';
+                    dateTd.textContent = row.ngay;
+                    tr.appendChild(dateTd);
+
+                    ['thongTinKhachHang', 'diaChi', 'soDienThoai', 'goiDichVu', 'dichVuDangKy'].forEach((field) => {
+                        const td = document.createElement('td');
+                        td.appendChild(createInput(row[field], (event) => {
+                            row[field] = event.target.value;
+                        }));
+                        tr.appendChild(td);
+                    });
+
+                    ['doanhThu', 'thucThu'].forEach((field) => {
+                        const td = document.createElement('td');
+                        td.className = 'center';
+                        td.appendChild(createCurrencyInput(row[field], (numericValue) => {
+                            row[field] = numericValue;
+                            renderAll();
+                        }));
+                        tr.appendChild(td);
+                    });
+
+                    ['congNo'].forEach((field) => {
+                        const td = document.createElement('td');
+                        td.className = 'center';
+                        td.appendChild(createCurrencyInput(row[field], (numericValue) => {
+                            row[field] = numericValue;
+                            renderAll();
+                        }));
+                        tr.appendChild(td);
+                    });
+
+                    const resultTd = document.createElement('td');
+                    resultTd.className = 'center';
+                    const resultSelect = createResultSelect(row.ketQua, (event) => {
+                        row.ketQua = event.target.value;
+                        renderAll();
+                    });
+                    resultSelect.className = getStatusClass(row.ketQua);
+                    resultSelect.addEventListener('change', () => {
+                        resultSelect.className = getStatusClass(resultSelect.value);
+                    });
+                    resultTd.appendChild(resultSelect);
+                    tr.appendChild(resultTd);
+
+                    const portraitTd = document.createElement('td');
+                    portraitTd.className = 'daily-portrait-cell';
+                    portraitTd.appendChild(createTextarea(row.chanDungKhachHang, (event) => {
+                        row.chanDungKhachHang = event.target.value;
+                    }));
+                    tr.appendChild(portraitTd);
+
+                    tbody.appendChild(tr);
+                });
+
+                wrapper.appendChild(table);
+                card.appendChild(wrapper);
+                container.appendChild(card);
+                makeResizableTable(tableId);
+            });
+        }
+
+        function buildMonthlyRow(employee, dayIso, displayDate) {
+            ensureMonthDataForEmployee(employee, state.monthlyMonth);
+            const dailyRow = state.dailyData[employee][dayIso] || createEmptyDailyRow(displayDate);
+            const autoMeta = getAutoMonthlyMetricsFromDailyRow(dailyRow);
+            return {
+                ngay: displayDate,
+                doanhThu: toNumber(dailyRow.doanhThu),
+                thucThu: toNumber(dailyRow.thucThu),
+                slNhanKhach: autoMeta.slNhanKhach,
+                fail: autoMeta.fail,
+                coc: autoMeta.coc,
+                done: autoMeta.done,
+                dhd: autoMeta.slNhanKhach > 0 ? toNumber(dailyRow.doanhThu) / autoMeta.slNhanKhach : 0
+            };
+        }
+
+        function renderMonthlyTables() {
+            const container = document.getElementById('monthlyEmployeeTables');
+            container.innerHTML = '';
+
+            const employeeFilter = normalizeText(state.monthlyEmployeeFilter);
+
+            state.employees.active.forEach((employee) => {
+                if (employeeFilter && !normalizeText(employee).includes(employeeFilter)) {
+                    return;
+                }
+
+                ensureMonthDataForEmployee(employee, state.monthlyMonth);
+                const days = getDaysInMonth(state.monthlyMonth);
+                const rows = days.map((day) => ({
+                    iso: day.iso,
+                    row: buildMonthlyRow(employee, day.iso, day.display)
+                })).filter((item) => {
+                    const active = item.row.doanhThu > 0 || item.row.thucThu > 0;
+                    return (!state.monthlyDateFilter || item.iso === state.monthlyDateFilter) && (!state.monthlyActivityFilter || active) && isWithinRange(item.iso, state.monthlyFromDate, state.monthlyToDate);
+                });
+
+                const totalRevenue = rows.reduce((sum, item) => sum + item.row.doanhThu, 0);
+                const totalCollected = rows.reduce((sum, item) => sum + item.row.thucThu, 0);
+                const totalReceived = rows.reduce((sum, item) => sum + item.row.slNhanKhach, 0);
+                const totalFail = rows.reduce((sum, item) => sum + item.row.fail, 0);
+                const totalDeposit = rows.reduce((sum, item) => sum + item.row.coc, 0);
+                const totalDone = rows.reduce((sum, item) => sum + item.row.done, 0);
+                const totalDhd = totalReceived > 0 ? totalRevenue / totalReceived : 0;
+                const totalSignRate = totalReceived > 0 ? (totalDone / totalReceived) * 100 : 0;
+                const totalFailRate = totalReceived > 0 ? (totalFail / totalReceived) * 100 : 0;
+                const totalDepositRate = totalReceived > 0 ? (totalDeposit / totalReceived) * 100 : 0;
+
+                const card = document.createElement('article');
+                card.className = 'employee-card';
+
+                const header = document.createElement('div');
+                header.className = 'employee-header';
+                header.innerHTML = `<div><h3 class="employee-title">${employee}</h3><div class="employee-subtitle">Báo cáo tư vấn tháng của nhân viên</div></div><div class="employee-subtitle">Tháng ${state.monthlyMonth}</div>`;
+                card.appendChild(header);
+
+                card.appendChild(buildSummaryStrip([
+                    { label: 'Tổng doanh thu', value: formatMoney(totalRevenue) },
+                    { label: 'Tổng thực thu', value: formatMoney(totalCollected) },
+                    { label: 'Tỉ lệ ký', value: `${totalSignRate.toFixed(1)}%` }
+                ]));
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'table-shell';
+                const table = document.createElement('table');
+                const tableId = `monthly-table-${employee.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
+                table.id = tableId;
+                table.className = 'resizable';
+                table.innerHTML = `
+                    <colgroup>
+                        <col style="width:105px;">
+                        <col style="width:115px;">
+                        <col style="width:115px;">
+                        <col style="width:105px;">
+                        <col style="width:90px;">
+                        <col style="width:90px;">
+                        <col style="width:90px;">
+                        <col style="width:115px;">
+                        <col style="width:100px;">
+                        <col style="width:100px;">
+                        <col style="width:100px;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th class="center">Ngày</th>
+                            <th class="center th-orange">Doanh thu</th>
+                            <th class="center th-orange">Thực thu</th>
+                            <th class="center th-pink">SL nhận khách</th>
+                            <th class="center th-gray">Fail</th>
+                            <th class="center th-yellow">Cọc</th>
+                            <th class="center th-green">Done</th>
+                            <th class="center th-lime">ĐHĐ</th>
+                            <th class="center th-ratio">Tỉ lệ ký</th>
+                            <th class="center th-ratio">Tỉ lệ fail</th>
+                            <th class="center th-ratio">Tỉ lệ cọc</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td>Tổng cộng</td>
+                            <td class="center">${formatMoney(totalRevenue)}</td>
+                            <td class="center">${formatMoney(totalCollected)}</td>
+                            <td class="center">${formatMoney(totalReceived)}</td>
+                            <td class="center">${formatMoney(totalFail)}</td>
+                            <td class="center">${formatMoney(totalDeposit)}</td>
+                            <td class="center">${formatMoney(totalDone)}</td>
+                            <td class="center">${formatMoney(totalDhd)}</td>
+                            <td class="center ${getRateClass(totalSignRate)}">${totalSignRate.toFixed(2)}%</td>
+                            <td class="center ${getRateClass(totalFailRate)}">${totalFailRate.toFixed(2)}%</td>
+                            <td class="center ${getRateClass(totalDepositRate)}">${totalDepositRate.toFixed(2)}%</td>
+                        </tr>
+                    </tfoot>
+                `;
+
+                const tbody = table.querySelector('tbody');
+                rows.forEach((item) => {
+                    const tr = document.createElement('tr');
+                    const row = item.row;
+
+                    const dateTd = document.createElement('td');
+                    dateTd.className = 'center';
+                    dateTd.textContent = row.ngay;
+                    tr.appendChild(dateTd);
+
+                    const revenueTd = document.createElement('td');
+                    revenueTd.className = 'center';
+                    revenueTd.textContent = formatMoney(row.doanhThu);
+                    tr.appendChild(revenueTd);
+
+                    const collectedTd = document.createElement('td');
+                    collectedTd.className = 'center';
+                    collectedTd.textContent = formatMoney(row.thucThu);
+                    tr.appendChild(collectedTd);
+
+                    MONTHLY_EDITABLE_FIELDS.forEach((field) => {
+                        const td = document.createElement('td');
+                        td.className = 'center';
+                        td.textContent = formatMoney(row[field]);
+                        tr.appendChild(td);
+                    });
+
+                    const dhdTd = document.createElement('td');
+                    dhdTd.className = 'center';
+                    dhdTd.textContent = formatMoney(row.dhd);
+                    tr.appendChild(dhdTd);
+
+                    const signRate = row.slNhanKhach > 0 ? (row.done / row.slNhanKhach) * 100 : 0;
+                    const failRate = row.slNhanKhach > 0 ? (row.fail / row.slNhanKhach) * 100 : 0;
+                    const depositRate = row.slNhanKhach > 0 ? (row.coc / row.slNhanKhach) * 100 : 0;
+
+                    [signRate, failRate, depositRate].forEach((rate) => {
+                        const td = document.createElement('td');
+                        td.className = `center ${getRateClass(rate)}`;
+                        td.textContent = `${rate.toFixed(2)}%`;
+                        tr.appendChild(td);
+                    });
+
+                    tbody.appendChild(tr);
+                });
+
+                wrapper.appendChild(table);
+                card.appendChild(wrapper);
+                container.appendChild(card);
+                makeResizableTable(tableId);
+            });
+        }
+
+        function renderFilters() {
+            fillDateFilter('dailyDateFilter', state.dailyMonth, state.dailyDateFilter, 'Tất cả ngày trong tháng');
+            fillDateFilter('monthlyDateFilter', state.monthlyMonth, state.monthlyDateFilter, 'Tất cả ngày trong tháng');
+            applyMonthBoundsToDateInput('dailyFromDate', state.dailyMonth, state.dailyFromDate);
+            applyMonthBoundsToDateInput('dailyToDate', state.dailyMonth, state.dailyToDate);
+            applyMonthBoundsToDateInput('monthlyFromDate', state.monthlyMonth, state.monthlyFromDate);
+            applyMonthBoundsToDateInput('monthlyToDate', state.monthlyMonth, state.monthlyToDate);
+            renderEmployeeSuggestions();
+        }
+
+        function renderAll() {
+            syncAllMonthData();
+            renderFilters();
+            renderEmployeeManager();
+            renderDailyTables();
+            renderMonthlyTables();
+        }
+
+        document.getElementById('dailyMonthInput').addEventListener('change', (event) => {
+            state.dailyMonth = event.target.value;
+            state.dailyDateFilter = '';
+            state.dailyFromDate = '';
+            state.dailyToDate = '';
+            renderAll();
+        });
+
+        document.getElementById('monthlyMonthInput').addEventListener('change', (event) => {
+            state.monthlyMonth = event.target.value;
+            state.monthlyDateFilter = '';
+            state.monthlyFromDate = '';
+            state.monthlyToDate = '';
+            renderAll();
+        });
+
+        document.getElementById('dailyDateFilter').addEventListener('change', (event) => {
+            state.dailyDateFilter = event.target.value;
+            renderDailyTables();
+        });
+
+        document.getElementById('dailyFromDate').addEventListener('change', (event) => {
+            state.dailyFromDate = event.target.value;
+            renderDailyTables();
+        });
+
+        document.getElementById('dailyToDate').addEventListener('change', (event) => {
+            state.dailyToDate = event.target.value;
+            renderDailyTables();
+        });
+
+        document.getElementById('dailyResultFilter').addEventListener('change', (event) => {
+            state.dailyResultFilter = event.target.value;
+            renderDailyTables();
+        });
+
+        document.getElementById('dailyEmployeeFilter').addEventListener('input', (event) => {
+            state.dailyEmployeeFilter = event.target.value;
+            renderDailyTables();
+        });
+
+        document.getElementById('monthlyDateFilter').addEventListener('change', (event) => {
+            state.monthlyDateFilter = event.target.value;
+            renderMonthlyTables();
+        });
+
+        document.getElementById('monthlyFromDate').addEventListener('change', (event) => {
+            state.monthlyFromDate = event.target.value;
+            renderMonthlyTables();
+        });
+
+        document.getElementById('monthlyToDate').addEventListener('change', (event) => {
+            state.monthlyToDate = event.target.value;
+            renderMonthlyTables();
+        });
+
+        document.getElementById('monthlyActivityFilter').addEventListener('change', (event) => {
+            state.monthlyActivityFilter = event.target.value;
+            renderMonthlyTables();
+        });
+
+        document.getElementById('monthlyEmployeeFilter').addEventListener('input', (event) => {
+            state.monthlyEmployeeFilter = event.target.value;
+            renderMonthlyTables();
+        });
+
+        document.getElementById('dailyEmployeeAddButton').addEventListener('click', addEmployee);
+        document.getElementById('employeeRenameButton').addEventListener('click', renameEmployee);
+        document.getElementById('dailyEmployeeInput').addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addEmployee();
+            }
+        });
+        document.getElementById('employeeRenameNew').addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                renameEmployee();
+            }
+        });
+
+        document.querySelectorAll('.tab-button').forEach((button) => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-button').forEach((item) => item.classList.remove('active'));
+                button.classList.add('active');
+                const tab = button.getAttribute('data-tab');
+                document.getElementById('dailyPanel').classList.toggle('hidden', tab !== 'daily');
+                document.getElementById('monthlyPanel').classList.toggle('hidden', tab !== 'monthly');
+            });
+        });
+
+        renderAll();
+    </script>
+</body>
+</html>
